@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdulloh Xabibullayev — Shaxsiy Sahifa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      margin: 0;
+      padding: 25px 15px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .karta {
+      max-width: 780px;
+      margin: auto;
+      background-color: #1e1e1e;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .boshqaruv {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .profil-blok {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4da3ff;
+    }
+    .rol {
+      color: #4da3ff;
+      font-weight: bold;
+      margin-top: 6px;
+      font-size: 16px;
+    }
+    h2 {
+      font-size: 20px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #333333;
+      padding-bottom: 6px;
+    }
+    p, li {
+      line-height: 1.65;
+      color: #dddddd;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .faktlar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .fakt-karta {
+      background-color: #262626;
+      padding: 14px;
+      border-radius: 10px;
+      border-left: 4px solid #4da3ff;
+    }
+    .fakt-son {
+      font-size: 18px;
+      font-weight: bold;
+      color: #4da3ff;
+      margin-bottom: 4px;
+    }
+    .rasm-galereya {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .rasm-karta {
+      background-color: #262626;
+      padding: 10px;
+      border-radius: 10px;
+      transition: transform 0.2s;
+    }
+    .rasm-karta:hover {
+      transform: translateY(-3px);
+    }
+    .rasm-karta img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .rasm-izoh {
+      font-size: 13px;
+      color: #cccccc;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+    button {
+      padding: 8px 13px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #2c2c2c;
+      color: #ffffff;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    button.faol {
+      background-color: #4da3ff;
+      color: #121212;
+    }
+    #tugma {
+      background-color: #4da3ff;
+      color: #121212;
+      margin-left: 6px;
+    }
+    .havola {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 10px;
+      padding: 10px 18px;
+      background-color: #0088cc;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .havola.tel {
+      background-color: #1f8f5f;
+    }
+    .havola.email {
+      background-color: #3a3a3a;
+    }
+
+    /* Oq rejim */
+    body.oq {
+      background-color: #f4f6f9;
+      color: #111111;
+    }
+    body.oq .karta {
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    body.oq h2 {
+      border-bottom-color: #e2e6ec;
+    }
+    body.oq p, body.oq li {
+      color: #333333;
+    }
+    body.oq .rol, body.oq .fakt-son {
+      color: #0056b3;
+    }
+    body.oq .fakt-karta, body.oq .rasm-karta {
+      background-color: #f0f3f8;
+    }
+    body.oq .fakt-karta {
+      border-left-color: #0056b3;
+    }
+    body.oq .rasm-izoh {
+      color: #444444;
+    }
+    body.oq button {
+      background-color: #e4e7ec;
+      color: #111111;
+    }
+    body.oq button.faol,
+    body.oq #tugma {
+      background-color: #121212;
+      color: #ffffff;
+    }
+    body.oq .havola.email {
+      background-color: #555555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="karta">
+    <!-- Til va Oq/Qora tugmalari -->
+    <div class="boshqaruv">
+      <button class="til-btn faol" onclick="tilniAlmashtir('uz', this)">UZ</button>
+      <button class="til-btn" onclick="tilniAlmashtir('ru', this)">RU</button>
+      <button class="til-btn" onclick="tilniAlmashtir('en', this)">EN</button>
+      <button id="tugma">Oq / Qora</button>
+    </div>
+
+    <!-- Profil va asosiy rasm -->
+    <div class="profil-blok">
+      <img
+        class="avatar"
+        src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80"
+        alt="IT va dasturlash muhiti rasmi"
+      >
+      <div>
+        <h1 id="sarlavha" style="margin: 0;">Salom, men Abdulloh Xabibullayev!</h1>
+        <div id="kasb" class="rol">Kasbim: IT</div>
+      </div>
+    </div>
+
+    <h2 id="haqimda-sarlavha">Men haqimda</h2>
+    <p id="haqimda-matn">
+      Mening ismim Abdulloh, yoshim 14 da. Namangan shahrida yashayman.
+    </p>
+
+    <h2 id="qiziqish-sarlavha">Nimalarga qiziqaman va nimalarni bilaman?</h2>
+    <ul>
+      <li id="band-1">Dastur yaratishga qiziqaman</li>
+      <li id="band-2">Veb-saytlar yaratishni bilaman</li>
+    </ul>
+
+    <!-- Faktlar bo'limi -->
+    <h2 id="faktlar-sarlavha">Qiziqarli faktlar</h2>
+    <div class="faktlar">
+      <div class="fakt-karta">
+        <div id="fakt-son-1" class="fakt-son">14 yosh</div>
+        <div id="fakt-1">Yoshligimdanoq IT va dasturlashga qiziqaman</div>
+      </div>
+      <div class="fakt-karta">
+        <div id="fakt-son-2" class="fakt-son">Namangan</div>
+        <div id="fakt-2">Go‘zal Namangan shahrida yashayman</div>
+      </div>
+      <div class="fakt-karta">
+        <div id="fakt-son-3" class="fakt-son">3 ta til</div>
+        <div id="fakt-3">Sahifani o‘zbek, rus va ingliz tillarida o‘qish mumkin</div>
+      </div>
+      <div class="fakt-karta">
+        <div id="fakt-son-4" class="fakt-son">2 yo‘nalish</div>
+        <div id="fakt-4">Dastur yaratish va veb-sayt qurish bilan shug‘ullanaman</div>
+      </div>
+      <div class="fakt-karta">
+        <div id="fakt-son-5" class="fakt-son">1991-yil</div>
+        <div id="fakt-5">Dunyodagi ilk veb-sayt 1991-yilda ishga tushirilgan</div>
+      </div>
+      <div class="fakt-karta">
+        <div id="fakt-son-6" class="fakt-son">HTML + CSS + JS</div>
+        <div id="fakt-6">Veb-sahifaning tuzilishi, bezagi va jonlanishini yaratadi</div>
+      </div>
+      <div class="fakt-karta">
+        <div id="fakt-son-7" class="fakt-son">0 va 1</div>
+        <div id="fakt-7">Kompyuterlar ichida ma’lumotlar ikkilik sanoq tizimida saqlanadi</div>
+      </div>
+      <div class="fakt-karta">
+        <div id="fakt-son-8" class="fakt-son">Har kuni</div>
+        <div id="fakt-8">Kod yozib mashq qilish yangi loyihalarni tezroq o‘rgatadi</div>
+      </div>
+    </div>
+
+    <!-- Rasmlar bo'limi (6 ta rasm) -->
+    <h2 id="rasmlar-sarlavha">Rasmlar galereyasi</h2>
+    <div class="rasm-galereya">
+      <div class="rasm-karta">
+        <img
+          src="https://uzbekistan.travel/storage/app/media/noviy/DJI_0100.jpg"
+          alt="Namangan shahri manzarasi"
+        >
+        <div id="rasm-1" class="rasm-izoh">Men yashaydigan Namangan shahri manzarasi</div>
+      </div>
+      <div class="rasm-karta">
+        <img
+          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80"
+          alt="Kod yozish jarayoni"
+        >
+        <div id="rasm-2" class="rasm-izoh">HTML, CSS va JavaScript kod yozish muhiti</div>
+      </div>
+      <div class="rasm-karta">
+        <img
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80"
+          alt="Veb-sayt yaratish"
+        >
+        <div id="rasm-3" class="rasm-izoh">Veb-saytlar va loyihalar yaratish jarayoni</div>
+      </div>
+      <div class="rasm-karta">
+        <img
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80"
+          alt="Kompyuter texnologiyalari"
+        >
+        <div id="rasm-4" class="rasm-izoh">Zamonaviy texnologiyalar va kompyuter dunyosi</div>
+      </div>
+      <div class="rasm-karta">
+        <img
+          src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=80"
+          alt="Dasturlash algoritmlari"
+        >
+        <div id="rasm-5" class="rasm-izoh">Dasturiy kodlar va raqamli tizimlar</div>
+      </div>
+      <div class="rasm-karta">
+        <img
+          src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80"
+          alt="Dasturchi ish stoli"
+        >
+        <div id="rasm-6" class="rasm-izoh">Har kuni yangi bilim va ko‘nikmalar o‘rganish</div>
+      </div>
+    </div>
+
+    <h2 id="aloqa-sarlavha">Bog‘lanish</h2>
+    <p id="aloqa-matn">Menga quyidagi manzillar orqali yozishingiz mumkin:</p>
+    <a class="havola" href="https://t.me/abdulloh500" target="_blank">Telegram (@abdulloh500)</a>
+    <a id="tel-havola" class="havola tel" href="tel:+998901234567">Tel: +998 90 123 45 67</a>
+    <a class="havola email" href="mailto:example@email.com">Email</a>
+  </div>
+
+  <script>
+    const tugma = document.getElementById("tugma");
+    tugma.addEventListener("click", function () {
+      document.body.classList.toggle("oq");
+    });
+
+    const tarjimalar = {
+      uz: {
+        sarlavha: "Salom, men Abdulloh Xabibullayev!",
+        kasb: "Kasbim: IT",
+        haqimdaSarlavha: "Men haqimda",
+        haqimdaMatn: "Mening ismim Abdulloh, yoshim 14 da. Namangan shahrida yashayman.",
+        qiziqishSarlavha: "Nimalarga qiziqaman va nimalarni bilaman?",
+        band1: "Dastur yaratishga qiziqaman",
+        band2: "Veb-saytlar yaratishni bilaman",
+        faktlarSarlavha: "Qiziqarli faktlar",
+        faktSon1: "14 yosh",
+        fakt1: "Yoshligimdanoq IT va dasturlashga qiziqaman",
+        faktSon2: "Namangan",
+        fakt2: "Go‘zal Namangan shahrida yashayman",
+        faktSon3: "3 ta til",
+        fakt3: "Sahifani o‘zbek, rus va ingliz tillarida o‘qish mumkin",
+        faktSon4: "2 yo‘nalish",
+        fakt4: "Dastur yaratish va veb-sayt qurish bilan shug‘ullanaman",
+        faktSon5: "1991-yil",
+        fakt5: "Dunyodagi ilk veb-sayt 1991-yilda ishga tushirilgan",
+        faktSon6: "HTML + CSS + JS",
+        fakt6: "Veb-sahifaning tuzilishi, bezagi va jonlanishini yaratadi",
+        faktSon7: "0 va 1",
+        fakt7: "Kompyuterlar ichida ma’lumotlar ikkilik sanoq tizimida saqlanadi",
+        faktSon8: "Har kuni",
+        fakt8: "Kod yozib mashq qilish yangi loyihalarni tezroq o‘rgatadi",
+        rasmlarSarlavha: "Rasmlar galereyasi",
+        rasm1: "Men yashaydigan Namangan shahri manzarasi",
+        rasm2: "HTML, CSS va JavaScript kod yozish muhiti",
+        rasm3: "Veb-saytlar va loyihalar yaratish jarayoni",
+        rasm4: "Zamonaviy texnologiyalar va kompyuter dunyosi",
+        rasm5: "Dasturiy kodlar va raqamli tizimlar",
+        rasm6: "Har kuni yangi bilim va ko‘nikmalar o‘rganish",
+        aloqaSarlavha: "Bog‘lanish",
+        aloqaMatn: "Menga quyidagi manzillar orqali yozishingiz mumkin:",
+        telegramTugma: "Telegram (@abdulloh500)",
+        telTugma: "Tel: +998 91 357 90 82",
+        rejimTugma: "Oq / Qora"
+      },
+      ru: {
+        sarlavha: "Привет, я Абдуллох Хабибуллаев!",
+        kasb: "Моя сфера: IT",
+        haqimdaSarlavha: "Обо мне",
+        haqimdaMatn: "Меня зовут Абдуллох, мне 14 лет. Я живу в городе Наманган.",
+        qiziqishSarlavha: "Чем я интересуюсь и что умею?",
+        band1: "Интересуюсь созданием программ",
+        band2: "Умею создавать веб-сайты",
+        faktlarSarlavha: "Интересные факты",
+        faktSon1: "14 лет",
+        fakt1: "С ранних лет увлекаюсь IT и программированием",
+        faktSon2: "Наманган",
+        fakt2: "Живу в городе Наманган",
+        faktSon3: "3 языка",
+        fakt3: "Страница доступна на узбекском, русском и английском",
+        faktSon4: "2 направления",
+        fakt4: "Создаю программы и разрабатываю веб-сайты",
+        faktSon5: "1991 год",
+        fakt5: "Первый в мире веб-сайт появился в 1991 году",
+        faktSon6: "HTML + CSS + JS",
+        fakt6: "Создают структуру, дизайн и интерактивность страницы",
+        faktSon7: "0 и 1",
+        fakt7: "Внутри компьютеров данные хранятся в двоичной системе",
+        faktSon8: "Каждый день",
+        fakt8: "Практика написания кода помогает быстрее осваивать проекты",
+        rasmlarSarlavha: "Галерея фотографий",
+        rasm1: "Вид города Наманган, где я живу",
+        rasm2: "Среда написания кода на HTML, CSS и JavaScript",
+        rasm3: "Процесс создания веб-сайтов и проектов",
+        rasm4: "Современные технологии и мир компьютеров",
+        rasm5: "Программный код и цифровые системы",
+        rasm6: "Изучение новых знаний и навыков каждый день",
+        aloqaSarlavha: "Контакты",
+        aloqaMatn: "Вы можете написать мне по следующим адресам:",
+        telegramTugma: "Telegram (@abdulloh500)",
+        telTugma: "Тел.: +998 91 357 90 82",
+        rejimTugma: "Светлая / Тёмная"
+      },
+      en: {
+        sarlavha: "Hi, I'm Abdulloh Xabibullayev!",
+        kasb: "Field: IT",
+        haqimdaSarlavha: "About Me",
+        haqimdaMatn: "My name is Abdulloh, I am 14 years old. I live in Namangan.",
+        qiziqishSarlavha: "My Interests & Skills",
+        band1: "I am interested in creating software programs",
+        band2: "I know how to build websites",
+        faktlarSarlavha: "Fun Facts",
+        faktSon1: "14 years old",
+        fakt1: "Passionate about IT and coding from an early age",
+        faktSon2: "Namangan",
+        fakt2: "Living in Namangan",
+        faktSon3: "3 languages",
+        fakt3: "Available in Uzbek, Russian, and English",
+        faktSon4: "2 focus areas",
+        fakt4: "Building software programs and creating websites",
+        faktSon5: "1991",
+        fakt5: "The world's first website went live in 1991",
+        faktSon6: "HTML + CSS + JS",
+        fakt6: "Build a webpage's structure, styling, and interactivity",
+        faktSon7: "0 and 1",
+        fakt7: "Computers store data using the binary number system",
+        faktSon8: "Every day",
+        fakt8: "Practicing code helps you learn new projects faster",
+        rasmlarSarlavha: "Photo Gallery",
+        rasm1: "View of Namangan where I live",
+        rasm2: "HTML, CSS, and JavaScript coding environment",
+        rasm3: "Process of building websites and projects",
+        rasm4: "Modern technology and the world of computers",
+        rasm5: "Software code and digital systems",
+        rasm6: "Learning new knowledge and skills every day",
+        aloqaSarlavha: "Contact",
+        aloqaMatn: "You can reach me through the following links:",
+        telegramTugma: "Telegram (@abdulloh500)",
+        telTugma: "Call: +998 91 357 90 82",
+        rejimTugma: "Light / Dark"
+      }
+    };
+
+    function tilniAlmashtir(til, bosilganTugma) {
+      const m = tarjimalar[til];
+      document.getElementById("sarlavha").textContent = m.sarlavha;
+      document.getElementById("kasb").textContent = m.kasb;
+      document.getElementById("haqimda-sarlavha").textContent = m.haqimdaSarlavha;
+      document.getElementById("haqimda-matn").textContent = m.haqimdaMatn;
+      document.getElementById("qiziqish-sarlavha").textContent = m.qiziqishSarlavha;
+      document.getElementById("band-1").textContent = m.band1;
+      document.getElementById("band-2").textContent = m.band2;
+      document.getElementById("faktlar-sarlavha").textContent = m.faktlarSarlavha;
+      document.getElementById("fakt-son-1").textContent = m.faktSon1;
+      document.getElementById("fakt-1").textContent = m.fakt1;
+      document.getElementById("fakt-son-2").textContent = m.faktSon2;
+      document.getElementById("fakt-2").textContent = m.fakt2;
+      document.getElementById("fakt-son-3").textContent = m.faktSon3;
+      document.getElementById("fakt-3").textContent = m.fakt3;
+      document.getElementById("fakt-son-4").textContent = m.faktSon4;
+      document.getElementById("fakt-4").textContent = m.fakt4;
+      document.getElementById("fakt-son-5").textContent = m.faktSon5;
+      document.getElementById("fakt-5").textContent = m.fakt5;
+      document.getElementById("fakt-son-6").textContent = m.faktSon6;
+      document.getElementById("fakt-6").textContent = m.fakt6;
+      document.getElementById("fakt-son-7").textContent = m.faktSon7;
+      document.getElementById("fakt-7").textContent = m.fakt7;
+      document.getElementById("fakt-son-8").textContent = m.faktSon8;
+      document.getElementById("fakt-8").textContent = m.fakt8;
+      document.getElementById("rasmlar-sarlavha").textContent = m.rasmlarSarlavha;
+      document.getElementById("rasm-1").textContent = m.rasm1;
+      document.getElementById("rasm-2").textContent = m.rasm2;
+      document.getElementById("rasm-3").textContent = m.rasm3;
+      document.getElementById("rasm-4").textContent = m.rasm4;
+      document.getElementById("rasm-5").textContent = m.rasm5;
+      document.getElementById("rasm-6").textContent = m.rasm6;
+      document.getElementById("aloqa-sarlavha").textContent = m.aloqaSarlavha;
+      document.getElementById("aloqa-matn").textContent = m.aloqaMatn;
+      document.querySelector(".havola").textContent = m.telegramTugma;
+      document.getElementById("tel-havola").textContent = m.telTugma;
+      document.getElementById("tugma").textContent = m.rejimTugma;
+
+      document.querySelectorAll(".til-btn").forEach(btn => btn.classList.remove("faol"));
+      bosilganTugma.classList.add("faol");
+    }
+  </script>
+
+</body>
+</html>
